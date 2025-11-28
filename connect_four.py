@@ -33,6 +33,7 @@ and will randomly pick columns until one is valid.
 """
 
 import random
+import sys
 
 
 class GameLogicError(Exception):
@@ -278,6 +279,7 @@ class ConnectFour:
                     int(
                         input(
                             f"Where would you like to place your piece ({self.pieces[self.player_turn]})?"
+                            " (Use Ctrl+C/D to exit)"
                         )
                     )
                     - 1
@@ -288,6 +290,9 @@ class ConnectFour:
                 print(f"Column number must be an integer ({e} is not).")
             except InvalidMove as e:
                 print(f"Invalid column number.\nReason: {e}")
+            except (KeyboardInterrupt, EOFError):
+                print("quitting...")
+                sys.exit(0)
 
     def advance_player(self) -> None:
         """Advance the player turn."""
