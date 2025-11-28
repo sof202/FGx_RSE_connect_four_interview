@@ -38,6 +38,8 @@ import random
 class GameLogicError(Exception):
     """An exception that represents an error in game logic."""
 
+class InvalidMove(Exception):
+    """An exception that represents an invalid move."""
 
 class Board:
     """Represents the board of connect four.
@@ -211,7 +213,16 @@ class ConnectFour:
         The column number must be within the bounds of the game board and must
         be a valid move.
         """
-        pass
+        if column_number < 0 or column_number >= self.board.width:
+            raise InvalidMove(
+                f"Column number must be in the range [1,{self.board.width}]"
+            )
+        try:
+            if not self.board.is_valid_move(column_number):
+                raise InvalidMove("That column is already filled with other pieces")
+        except GameLogicError as e:
+            raise InvalidMove from e
+
 
     def get_user_input(self) -> int:
         """Get a column number from user to place piece into."""
@@ -231,6 +242,9 @@ class ConnectFour:
                 return column_number
             except ValueError as e:
                 print(f"Column number must be an integer ({e} is not).")
+            except InvalidMove as e:
+                print(f"Invalid column number.\nReason: {e}")
+
 
     def advance_player(self) -> None:
         """Advance the player turn."""
