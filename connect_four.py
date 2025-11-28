@@ -162,6 +162,7 @@ class Board:
                 print(cell, end="")
             print()
 
+
 class CPU:
     """Class that dictates how the CPU plays.
 
@@ -186,8 +187,24 @@ class ConnectFour:
 
     Handles user input and the main game loop.
     """
+    def __init__(
+        self,
+        game_board: Board,
+        player_pieces: list[str],
+        cpu: CPU,
+        player_one_index: int,
+    ) -> None:
+        if player_one_index > len(player_pieces):
+            player_one_index = player_one_index%len(player_pieces)
+        self.board = game_board
+        self.pieces = player_pieces
+        self.cpu = cpu
+        self.player_turn = player_one_index
 
 
 if __name__ == "__main__":
     game_board = Board(7, 6)  # official dimensions
-    game = ConnectFour()
+    pieces = ["X","O"] # tic-tac-toe pieces for now
+
+    # For now user gets to go first
+    game = ConnectFour(game_board, pieces, CPU(), 0)
