@@ -291,7 +291,7 @@ class ConnectFour:
             except InvalidMove as e:
                 print(f"Invalid column number.\nReason: {e}")
             except (KeyboardInterrupt, EOFError):
-                print("quitting...")
+                print("\nQuitting...")
                 sys.exit(0)
 
     def advance_player(self) -> None:
