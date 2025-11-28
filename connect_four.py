@@ -30,6 +30,11 @@ class Board:
 
     Handles game logic, like wins, draws and placing pieces.
     """
+    EMPTY = "-"
+    def __init__(self, width: int, height: int):
+        self.width = width
+        self.height = height
+        self.board = [[self.EMPTY]*width for _ in range(height)]
 
 class ConnectFour:
     """Represents the game of connect four.
@@ -39,5 +44,5 @@ class ConnectFour:
 
 
 if __name__ == "__main__":
-    game_board = Board()
+    game_board = Board(7,6) # official dimensions
     game = ConnectFour()
