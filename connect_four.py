@@ -88,7 +88,7 @@ class Board:
 
                 # update row and column
                 row += direction_row
-                column = direction_column
+                column += direction_column
             return count
 
         direction_pairs = [
