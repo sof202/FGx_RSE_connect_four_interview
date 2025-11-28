@@ -32,6 +32,8 @@ and will randomly pick columns until one is valid.
 
 """
 
+import random
+
 
 class GameLogicError(Exception):
     """An exception that represents an error in game logic."""
@@ -159,6 +161,20 @@ class Board:
             for cell in row:
                 print(cell, end="")
             print()
+
+class CPU:
+    """Class that dictates how the CPU plays."""
+
+    def get_move(self, board: Board) -> int:
+        """Get a random valid move from the CPU."""
+        # Technically this could go on forever, but I trust that python's
+        # random module will pick a seed that won't cause this to hang (highly
+        # unlikely)
+        while True:
+            possible_move = random.randint(0, board.width - 1)
+            if board.is_valid_move(possible_move):
+                print(possible_move)
+                return possible_move
 
 
 class ConnectFour:
