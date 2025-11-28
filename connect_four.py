@@ -25,6 +25,9 @@ and go the opposite direction, but that would making printing board state
 harder.
 """
 
+class GameLogicError(Exception):
+    """An exception that represents an error in game logic."""
+
 
 class Board:
     """Represents the board of connect four.
@@ -98,6 +101,17 @@ class Board:
                 return True
 
         return False
+
+    def place_piece(self, column_number: int, piece_to_place: str) -> None:
+        """Place the piece in the lowest row that is still empty."""
+        lowest_row = self.height
+        for row_number, row in enumerate(self.board):
+            if row[column_number] == self.EMPTY:
+                lowest_row = row_number
+        if lowest_row == self.height:
+            raise GameLogicError(f"Column {column_number} is already full.")
+
+        self.board[lowest_row][column_number] = piece_to_place
 
 
 class ConnectFour:
