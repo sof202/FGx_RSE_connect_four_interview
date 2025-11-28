@@ -201,6 +201,27 @@ class ConnectFour:
         self.cpu = cpu
         self.player_turn = player_one_index
 
+    def play(self):
+        """Initiate game loop."""
+        pass
+
+    def validate_user_input(self, column_number: int) -> None:
+        """Check user input is valid.
+
+        The column number must be within the bounds of the game board and must
+        be a valid move.
+        """
+        pass
+
+    def get_user_input(self) -> int:
+        """Get a column number from user to place piece into."""
+        pass
+
+    def advance_player(self) -> None:
+        """Advance the player turn."""
+        pass
+
+
 
 if __name__ == "__main__":
     game_board = Board(7, 6)  # official dimensions
