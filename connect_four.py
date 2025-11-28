@@ -208,7 +208,43 @@ class ConnectFour:
 
     def play(self):
         """Initiate game loop."""
-        pass
+        game_running = True
+        is_win = False
+        while game_running:
+            self.board.print_board()
+            piece_to_place = self.pieces[self.player_turn]
+
+            # To ensure column is bound (sentinel value)
+            column = -1
+
+            # user turn
+            if self.player_turn == 0:
+                column = self.get_user_input()
+
+            # CPU turn
+            if self.player_turn == 1:
+                column = self.cpu.get_move(self.board)
+
+            if column == -1:
+                raise GameLogicError(
+                    f"No move was made by player {self.player_turn + 1}"
+                )
+
+            row = self.board.place_piece(column, piece_to_place)
+            is_win = self.board.check_for_win(row, column, piece_to_place)
+            is_draw = self.board.check_draw()
+            if is_win:
+                print(
+                    f"Player {self.player_turn + 1} wins with the {piece_to_place} pieces!"
+                )
+                game_running = False
+                self.board.print_board()
+            elif is_draw:
+                print("The game is a tie")
+                game_running = False
+                self.board.print_board()
+
+            self._advance_player()
 
     def validate_user_input(self, column_number: int) -> None:
         """Check user input is valid.
