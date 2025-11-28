@@ -294,3 +294,4 @@ if __name__ == "__main__":
 
     # For now user gets to go first
     game = ConnectFour(game_board, pieces, CPU(), 0)
+    game.play()
