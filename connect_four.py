@@ -250,7 +250,7 @@ class ConnectFour:
                 game_running = False
                 self.board.print_board()
 
-            self._advance_player()
+            self.advance_player()
 
     def validate_user_input(self, column_number: int) -> None:
         """Check user input is valid.
