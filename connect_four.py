@@ -138,8 +138,13 @@ class Board:
                 return False
         return True
 
-    def place_piece(self, column_number: int, piece_to_place: str) -> None:
-        """Place the piece in the lowest row that is still empty."""
+    def place_piece(self, column_number: int, piece_to_place: str) -> int:
+        """Place the piece in the lowest row that is still empty.
+
+        Returns:
+            The row in which the piece was placed.
+
+        """
         if not self.is_valid_move(column_number):
             raise GameLogicError(f"Piece couldn't be placed in column {column_number}")
         # I would prefer to not assign this anything, but python doesn't
@@ -154,6 +159,7 @@ class Board:
             raise GameLogicError(f"Piece couldn't be placed in column {column_number}")
 
         self.board[lowest_row][column_number] = piece_to_place
+        return lowest_row
 
     def print_board(self) -> None:
         """Print the board to the standard output."""
