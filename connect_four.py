@@ -215,7 +215,22 @@ class ConnectFour:
 
     def get_user_input(self) -> int:
         """Get a column number from user to place piece into."""
-        pass
+        while True:
+            try:
+                # Expected for the user to use 1 based indexing, whilst python
+                # uses 0 based indexing
+                column_number = (
+                    int(
+                        input(
+                            f"Where would you like to place your piece ({self.pieces[self.player_turn]})?"
+                        )
+                    )
+                    - 1
+                )
+                self.validate_user_input(column_number)
+                return column_number
+            except ValueError as e:
+                print(f"Column number must be an integer ({e} is not).")
 
     def advance_player(self) -> None:
         """Advance the player turn."""
