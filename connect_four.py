@@ -25,16 +25,80 @@ and go the opposite direction, but that would making printing board state
 harder.
 """
 
+
 class Board:
     """Represents the board of connect four.
 
     Handles game logic, like wins, draws and placing pieces.
     """
+
     EMPTY = "-"
+    IN_A_ROW_GOAL = 4  # connect four, could be put into initialiser
+
     def __init__(self, width: int, height: int):
         self.width = width
         self.height = height
-        self.board = [[self.EMPTY]*width for _ in range(height)]
+        self.board = [[self.EMPTY] * width for _ in range(height)]
+
+    def check_for_win(
+        self, row_to_check: int, column_to_check: int, piece_to_match: str
+    ) -> bool:
+        def in_bounds(row, column):
+            if row < 0 or row >= self.height or column < 0 or column >= self.width:
+                return False
+            return True
+
+        def count_in_direction(
+            start_row: int,
+            start_column: int,
+            direction: tuple[int, int],
+            piece_to_match: str,
+        ) -> int:
+            """Count the number of pieces found that match in a direction."""
+            direction_row, direction_column = direction
+            row, column = start_row, start_column
+            count = 0
+            while in_bounds(row, column):
+                if self.board[row][column] != piece_to_match:
+                    return count
+                else:
+                    count += 1
+                # Early exit, there is no need to count more pieces if the
+                # goal is already reached
+                if count >= self.IN_A_ROW_GOAL:
+                    return count
+
+                # update row and column
+                row += direction_row
+                column = direction_column
+            return count
+
+        direction_pairs = [
+            [(-1, -1), (1, 1)],  # \ (minor diagonal)
+            [(-1, 1), (1, -1)],  # / (main diagonal)
+            [(1, 0), (-1, 0)],  # | (up/down)
+            [(0, 1), (0, -1)],  # -- (left/right)
+        ]
+        for direction_pair in direction_pairs:
+            count = 0
+            direction_positive, direction_negative = direction_pair
+
+            count += count_in_direction(
+                row_to_check, column_to_check, direction_positive, piece_to_match
+            )
+            if count >= self.IN_A_ROW_GOAL:
+                return True
+
+            count += count_in_direction(
+                row_to_check, column_to_check, direction_negative, piece_to_match
+            )
+            # We have double counted the piece at the start position
+            count -= 1
+            if count >= self.IN_A_ROW_GOAL:
+                return True
+
+        return False
+
 
 class ConnectFour:
     """Represents the game of connect four.
@@ -44,5 +108,5 @@ class ConnectFour:
 
 
 if __name__ == "__main__":
-    game_board = Board(7,6) # official dimensions
+    game_board = Board(7, 6)  # official dimensions
     game = ConnectFour()
