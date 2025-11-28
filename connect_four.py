@@ -248,9 +248,11 @@ class ConnectFour:
                     f"Player {self.player_turn + 1} wins with the {piece_to_place} pieces!"
                 )
                 game_running = False
+                self.board.print_board()
             elif is_draw:
                 print("The game is a tie")
                 game_running = False
+                self.board.print_board()
 
             self.advance_player()
 
