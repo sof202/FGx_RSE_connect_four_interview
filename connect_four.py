@@ -118,6 +118,13 @@ class Board:
             return True
         return False
 
+    def check_draw(self):
+        """Check if the board is full => draw."""
+        for column in range(self.width):
+            if self.is_valid_move(column):
+                return False
+        return True
+
     def place_piece(self, column_number: int, piece_to_place: str) -> None:
         """Place the piece in the lowest row that is still empty."""
         if not self.is_valid_move(column_number):
@@ -131,7 +138,7 @@ class Board:
 
         if lowest_row == self.height:
             # Should never happen
-            raise GameLogicError(f"Piece couldn't be placed in column {column_number}") 
+            raise GameLogicError(f"Piece couldn't be placed in column {column_number}")
 
         self.board[lowest_row][column_number] = piece_to_place
 
