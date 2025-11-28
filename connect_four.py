@@ -38,8 +38,10 @@ import random
 class GameLogicError(Exception):
     """An exception that represents an error in game logic."""
 
+
 class InvalidMove(Exception):
     """An exception that represents an invalid move."""
+
 
 class Board:
     """Represents the board of connect four.
@@ -189,6 +191,7 @@ class ConnectFour:
 
     Handles user input and the main game loop.
     """
+
     def __init__(
         self,
         game_board: Board,
@@ -197,7 +200,7 @@ class ConnectFour:
         player_one_index: int,
     ) -> None:
         if player_one_index > len(player_pieces):
-            player_one_index = player_one_index%len(player_pieces)
+            player_one_index = player_one_index % len(player_pieces)
         self.board = game_board
         self.pieces = player_pieces
         self.cpu = cpu
@@ -223,7 +226,6 @@ class ConnectFour:
         except GameLogicError as e:
             raise InvalidMove from e
 
-
     def get_user_input(self) -> int:
         """Get a column number from user to place piece into."""
         while True:
@@ -245,16 +247,14 @@ class ConnectFour:
             except InvalidMove as e:
                 print(f"Invalid column number.\nReason: {e}")
 
-
     def advance_player(self) -> None:
         """Advance the player turn."""
-        pass
-
+        self.player_turn = (self.player_turn + 1) % len(self.pieces)
 
 
 if __name__ == "__main__":
     game_board = Board(7, 6)  # official dimensions
-    pieces = ["X","O"] # tic-tac-toe pieces for now
+    pieces = ["X", "O"]  # tic-tac-toe pieces for now
 
     # For now user gets to go first
     game = ConnectFour(game_board, pieces, CPU(), 0)
