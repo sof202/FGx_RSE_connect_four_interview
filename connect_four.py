@@ -23,6 +23,13 @@ For placing pieces, you want to be moving down the board until you find a
 place that is the last empty one. You could also flip the board upsidedown
 and go the opposite direction, but that would making printing board state
 harder.
+
+
+Edit:
+I forgot the CPU. This is fine as it is just picking randomly. It will be
+its own class. It simply needs to know how many columns exist in the board
+and will randomly pick columns until one is valid.
+
 """
 
 
