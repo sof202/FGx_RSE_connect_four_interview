@@ -92,8 +92,8 @@ class Board:
             return count
 
         direction_pairs = [
-            [(-1, -1), (1, 1)],  # \ (minor diagonal)
-            [(-1, 1), (1, -1)],  # / (main diagonal)
+            [(-1, -1), (1, 1)],  # / (major diagonal)
+            [(-1, 1), (1, -1)],  # | (minor diagonal)
             [(1, 0), (-1, 0)],  # | (up/down)
             [(0, 1), (0, -1)],  # -- (left/right)
         ]
