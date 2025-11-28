@@ -33,6 +33,7 @@ and will randomly pick columns until one is valid.
 """
 
 import random
+import time
 import sys
 
 
@@ -189,7 +190,7 @@ class CPU:
         while True:
             possible_move = random.randint(0, board.width - 1)
             if board.is_valid_move(possible_move):
-                print(possible_move)
+                print(f"CPU went with column: {possible_move}")
                 return possible_move
 
 
@@ -218,8 +219,8 @@ class ConnectFour:
         game_running = True
         is_win = False
         while game_running:
-            self.board.print_board()
             piece_to_place = self.pieces[self.player_turn]
+            self.board.print_board()
 
             # To ensure column is bound (sentinel value)
             column = -1
@@ -230,6 +231,8 @@ class ConnectFour:
 
             # CPU turn
             if self.player_turn == 1:
+                print("CPU is thinking...")
+                time.sleep(2)
                 column = self.cpu.get_move(self.board)
 
             if column == -1:
@@ -245,11 +248,9 @@ class ConnectFour:
                     f"Player {self.player_turn + 1} wins with the {piece_to_place} pieces!"
                 )
                 game_running = False
-                self.board.print_board()
             elif is_draw:
                 print("The game is a tie")
                 game_running = False
-                self.board.print_board()
 
             self.advance_player()
 
