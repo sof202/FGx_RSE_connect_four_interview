@@ -142,6 +142,17 @@ class Board:
 
         self.board[lowest_row][column_number] = piece_to_place
 
+    def print_board(self) -> None:
+        """Print the board to the standard output."""
+        for column_number in range(self.width):
+            # print with 1 based indexing to assist with user input
+            print(column_number + 1, end="")
+        print()
+        for row in self.board:
+            for cell in row:
+                print(cell, end="")
+            print()
+
 
 class ConnectFour:
     """Represents the game of connect four.
