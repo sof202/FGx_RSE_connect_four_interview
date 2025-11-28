@@ -163,7 +163,11 @@ class Board:
             print()
 
 class CPU:
-    """Class that dictates how the CPU plays."""
+    """Class that dictates how the CPU plays.
+
+    One could inherit from this class to override the `get_move` method to
+    implement a harder CPU.
+    """
 
     def get_move(self, board: Board) -> int:
         """Get a random valid move from the CPU."""
