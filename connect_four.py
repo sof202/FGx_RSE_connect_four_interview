@@ -25,6 +25,7 @@ and go the opposite direction, but that would making printing board state
 harder.
 """
 
+
 class GameLogicError(Exception):
     """An exception that represents an error in game logic."""
 
@@ -102,14 +103,35 @@ class Board:
 
         return False
 
+    def is_valid_move(self, column_number: int) -> bool:
+        """Check if a new piece can be added.
+
+        Raises:
+            GameLogicError:
+                If the column number is out of bounds.
+        """
+        if column_number >= self.width or column_number < 0:
+            raise GameLogicError(
+                f"Piece must be place in range [0,{self.width - 1}] ({column_number})"
+            )
+        if self.board[0][column_number] == self.EMPTY:
+            return True
+        return False
+
     def place_piece(self, column_number: int, piece_to_place: str) -> None:
         """Place the piece in the lowest row that is still empty."""
+        if not self.is_valid_move(column_number):
+            raise GameLogicError(f"Piece couldn't be placed in column {column_number}")
+        # I would prefer to not assign this anything, but python doesn't
+        # let you do that
         lowest_row = self.height
         for row_number, row in enumerate(self.board):
             if row[column_number] == self.EMPTY:
                 lowest_row = row_number
+
         if lowest_row == self.height:
-            raise GameLogicError(f"Column {column_number} is already full.")
+            # Should never happen
+            raise GameLogicError(f"Piece couldn't be placed in column {column_number}") 
 
         self.board[lowest_row][column_number] = piece_to_place
 
